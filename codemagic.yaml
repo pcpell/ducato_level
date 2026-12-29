@@ -12,5 +12,11 @@ workflows:
       - name: Build without signing
         script: |
           xcodebuild -project DucatoLeveliOS.xcodeproj -scheme DucatoLeveliOS -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Package unsigned IPA
+        script: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/DucatoLeveliOS.app Payload/
+          zip -qry DucatoLevel_iOS_V0.1.1.ipa Payload
     artifacts:
+      - DucatoLevel_iOS_V0.1.1.ipa
       - build/Build/Products/Release-iphoneos/*.app
