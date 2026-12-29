@@ -11,6 +11,6 @@ workflows:
           xcodegen generate
       - name: Build without signing
         script: |
-          xcodebuild -project DucatoLeveliOS.xcodeproj -scheme DucatoLeveliOS -configuration Release -sdk iphoneos -derivedData build CODE_SIGNING_ALLOWED=NO build
+          xcodebuild -project DucatoLeveliOS.xcodeproj -scheme DucatoLeveliOS -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
     artifacts:
       - build/Build/Products/Release-iphoneos/*.app
