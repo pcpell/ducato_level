@@ -15,11 +15,11 @@ struct Content:View {
  var pressure:Double?{ble.extras[3].flatMap{$0.flags & 2 != 0 ? $0.z/100:nil}}
  func fmt(_ v:Double?)->String{v.map{String(format:"%.1f",locale:Locale(identifier:lang),abs($0)<0.05 ? 0.0:$0)} ?? "—"}
  func button(_ title:String,_ action:@escaping ()->Void)->some View{Button(action:action){Text(tr(title)).font(.system(size:14,weight:.medium)).multilineTextAlignment(.center).frame(maxWidth:.infinity,minHeight:54).background(Color.black.opacity(0.65),in:Capsule()).overlay(Capsule().stroke(cyan)).foregroundStyle(cyan)}}
- var body:some View{ScrollView{VStack(spacing:12){HStack{Text("DucatoLevel · iOS V0.1.1").font(.headline);Spacer();Menu{ForEach(["system","nb","en","de","nl","fr","es"],id:\.self){l in Button(Translations.flags[l] ?? l){language=l}}}label:{Text(Translations.flags[language] ?? language)}}
+ var body:some View{ScrollView{VStack(spacing:12){HStack{Text("DucatoLevel · iOS V0.1.2").font(.headline);Spacer();Menu{ForEach(["system","nb","en","de","nl","fr","es"],id:\.self){l in Button(Translations.flags[l] ?? l){language=l}}}label:{Text(Translations.flags[language] ?? language)}}
  HStack{VStack{Text(tr("Temperature")).font(.caption);Text(fmt(temp.map{$0+offset})+" °C").font(.title3)};Spacer();VStack{Text(tr("Air pressure")).font(.caption);Text(fmt(pressure)+" hPa").font(.title3)};Spacer();Button(tr("Sensors")){expanded.toggle()}}
  if expanded{ForEach([0,1,2],id:\.self){i in let e=ble.extras[i];let scale=i==0 ? 1.0:1000.0;Text(tr(["Accelerometer","Gyroscope","Magnetometer"][i])+": "+([e?.x,e?.y,e?.z].map{fmt(((e?.flags ?? 0) & 1) == 1 ? $0.map{$0/scale}:nil)}.joined(separator:" / "))).font(.caption)};Button(tr("Setup")){sheet="setup"}}
  Text(tr(ble.vector==nil ? "Waiting for sensor" : !ble.parked ? "Confirm parked": !ble.stable ? "Keep still":ble.reference==nil ? "Calibrate reference":inLevel ? "LEVEL":"Sensor ready"))
- HStack{modeButton("Level",false);modeButton("Camping assistant",true)}
+ HStack{modeButton("Level",false);modeButton("Assistant",true)}
  if camping{campingPanel}else{GeometryReader{g in let s=min(g.size.width,g.size.height);ZStack{ForEach([0.25,0.5,0.75,1.0],id:\.self){r in Circle().stroke(cyan.opacity(r==1 ? 1:0.3)).frame(width:s*r,height:s*r)};Rectangle().fill(cyan.opacity(0.4)).frame(width:s,height:1);Rectangle().fill(cyan.opacity(0.4)).frame(width:1,height:s);if let a=a{Circle().fill(inLevel ? Color.green:cyan).frame(width:18,height:18).offset(x:max(-s/2+10,min(s/2-10,a.1*s/20)),y:max(-s/2+10,min(s/2-10,-a.0*s/20)))}}.frame(maxWidth:.infinity,maxHeight:.infinity)}.frame(height:260)}
  if !camping{Text(fmt(a?.0)+"° / "+fmt(a?.1)+"°").font(.title2)}
  Toggle(tr("Confirm parked"),isOn:$ble.parked).disabled(ble.vector==nil)

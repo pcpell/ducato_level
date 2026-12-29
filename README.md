@@ -1,4 +1,4 @@
-# DucatoLevel Mobile iOS V0.1 — utviklingsutkast
+# DucatoLevel Mobile iOS V0.1.2 — utviklingsutkast
 Separat SwiftUI-prosjekt for iOS 16+. Basert på Android V0.2.7. Android og ESP32 er ikke endret.
 
 ## Windows / Codemagic
@@ -9,3 +9,5 @@ Velg ESP32 i Connect. Bekreft parkert, kontroller monteringsretning (+Z opp), ka
 
 ## Begrensninger
 Ikke kompilert med Apple SDK eller fysisk testet. Grafikk og layout er en SwiftUI-tilpasning, ikke pikselidentisk Android-port. Ingen signert IPA. Oversettelser og layout må gjennomgås på iPhone. BLE-reconnect og lyd må verifiseres. Originalt atlas og neon-bakgrunn er gjenbrukt, ikon er nytegnet i samme stil.
+
+V0.1.2: Kortere modusnavn ASSISTENT på alle seks språk.
