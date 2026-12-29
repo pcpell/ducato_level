@@ -1,0 +1,21 @@
+name: DucatoLeveliOS
+options:
+  deploymentTarget:
+    iOS: '16.0'
+targets:
+  DucatoLeveliOS:
+    type: application
+    platform: iOS
+    sources: [DucatoLeveliOS]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: no.ducatoobd.levelmobile.ios
+        MARKETING_VERSION: '0.1'
+        CURRENT_PROJECT_VERSION: '1'
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: DucatoLevel
+        INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: Connect to the DucatoLevel ESP32 sensor.
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: '1'
+        SWIFT_VERSION: '5.0'

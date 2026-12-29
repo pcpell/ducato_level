@@ -1,0 +1,16 @@
+workflows:
+  ios-check:
+    name: DucatoLevel iOS unsigned build
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+    scripts:
+      - name: Generate Xcode project
+        script: |
+          brew list xcodegen || brew install xcodegen
+          xcodegen generate
+      - name: Build without signing
+        script: |
+          xcodebuild -project DucatoLeveliOS.xcodeproj -scheme DucatoLeveliOS -configuration Release -sdk iphoneos -derivedData build CODE_SIGNING_ALLOWED=NO build
+    artifacts:
+      - build/Build/Products/Release-iphoneos/*.app
